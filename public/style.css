@@ -1,0 +1,443 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f0f0f;
+  color: #e5e5e5;
+  min-height: 100vh;
+}
+
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+#user-area { display: flex; align-items: center; gap: 12px; }
+
+#user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FF0000;
+}
+
+#user-name { font-size: 14px; color: #ccc; }
+
+/* Main */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Notice */
+.notice {
+  text-align: center;
+  padding: 60px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.notice-icon { margin-bottom: 8px; }
+
+.notice h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.notice p {
+  color: #9ca3af;
+  font-size: 15px;
+  max-width: 380px;
+  line-height: 1.6;
+}
+
+/* Cards */
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 28px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed #3a3a3a;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 24px;
+}
+
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: #FF0000;
+  background: rgba(255, 0, 0, 0.04);
+}
+
+.drop-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin: 12px 0 4px;
+}
+
+.drop-sub { font-size: 14px; color: #9ca3af; }
+.drop-hint { font-size: 12px; color: #6b7280; margin-top: 8px; }
+
+.file-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin: 10px 0 4px;
+  word-break: break-all;
+}
+
+.file-size { font-size: 13px; color: #9ca3af; margin-bottom: 12px; }
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.form-group.full-width { grid-column: 1 / -1; }
+
+label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #d1d5db;
+}
+
+.required { color: #FF0000; }
+
+input[type="text"],
+textarea,
+select {
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  color: #e5e5e5;
+  font-size: 14px;
+  padding: 10px 12px;
+  width: 100%;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #FF0000;
+}
+
+textarea { resize: vertical; }
+
+select option { background: #1a1a1a; }
+
+.char-count {
+  font-size: 11px;
+  color: #6b7280;
+  text-align: right;
+}
+
+.hint { font-size: 11px; color: #6b7280; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-red {
+  background: #FF0000;
+  color: #fff;
+}
+
+.btn-red:hover { background: #cc0000; }
+
+.btn-outline {
+  background: transparent;
+  color: #9ca3af;
+  border: 1px solid #3a3a3a;
+}
+
+.btn-outline:hover { border-color: #6b7280; color: #e5e5e5; }
+
+.btn-lg { padding: 13px 28px; font-size: 15px; }
+.btn-full { width: 100%; justify-content: center; }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Progress */
+.progress-bar {
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #FF0000;
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.3s ease;
+  animation: progress-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes progress-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+#progress-text { font-size: 13px; color: #9ca3af; }
+
+/* Success card */
+.success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  border-color: #10b981 !important;
+}
+
+.success-card h3 { font-size: 20px; color: #10b981; }
+.success-card p { color: #9ca3af; font-size: 14px; }
+
+/* Upload section */
+#upload-section { width: 100%; }
+
+/* Error toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1a1a1a;
+  border: 1px solid #ef4444;
+  border-radius: 10px;
+  padding: 14px 20px;
+  color: #fff;
+  font-size: 14px;
+  max-width: 360px;
+  z-index: 100;
+  animation: slide-in 0.3s ease;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.toast.success { border-color: #10b981; }
+.toast-close { cursor: pointer; color: #6b7280; flex-shrink: 0; }
+
+@keyframes slide-in {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ─── Instagram button ─────────────────────────────────────────────────── */
+.btn-instagram {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #fff;
+  border: none;
+}
+
+.btn-instagram:hover { opacity: 0.88; }
+
+/* ─── Instagram connect banner ─────────────────────────────────────────── */
+.ig-banner {
+  border-color: #2a2a2a;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.platform-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.platform-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ig-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ig-icon-wrap svg { fill: #fff; }
+
+.platform-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.platform-info p {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.ig-username {
+  font-size: 13px !important;
+  color: #e5e5e5 !important;
+  font-weight: 500;
+}
+
+.ig-connected-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.connected-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+
+/* ─── Platform chips (shown above upload button) ───────────────────────── */
+.platforms-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 4px 10px;
+}
+
+.yt-chip {
+  color: #FF0000;
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.25);
+}
+
+.ig-chip {
+  color: #e06090;
+  background: rgba(220, 39, 67, 0.1);
+  border: 1px solid rgba(220, 39, 67, 0.25);
+}
+
+/* ─── Success result rows ──────────────────────────────────────────────── */
+.result-row {
+  width: 100%;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.result-platform {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.result-title {
+  font-size: 14px;
+  color: #e5e5e5;
+  word-break: break-word;
+}
+
+.hidden { display: none !important; }

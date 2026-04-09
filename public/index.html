@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Poster — YouTube & Instagram</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#FF0000"/>
+          <polygon points="11,8 22,14 11,20" fill="white"/>
+        </svg>
+        <span>Auto Poster</span>
+      </div>
+      <div id="user-area">
+        <button id="login-btn" class="btn btn-red" onclick="login()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+          Connect YouTube
+        </button>
+        <div id="user-info" class="hidden">
+          <img id="user-avatar" src="" alt="avatar" />
+          <span id="user-name"></span>
+          <button class="btn btn-outline" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <!-- Auth required notice -->
+      <div id="auth-notice" class="notice">
+        <div class="notice-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="#FF0000"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+        </div>
+        <h2>Connect your YouTube account</h2>
+        <p>Sign in with Google to start posting videos directly to your YouTube channel.</p>
+        <button class="btn btn-red btn-lg" onclick="login()">Connect YouTube Account</button>
+      </div>
+
+      <!-- Upload section (shown after YouTube login) -->
+      <div id="upload-section" class="hidden">
+
+        <!-- Instagram connect banner -->
+        <div id="instagram-banner" class="card ig-banner">
+          <!-- Not connected state -->
+          <div id="ig-not-connected">
+            <div class="platform-row">
+              <div class="platform-info">
+                <div class="ig-icon-wrap">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="url(#igGrad)">
+                    <defs>
+                      <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#f09433"/>
+                        <stop offset="25%" style="stop-color:#e6683c"/>
+                        <stop offset="50%" style="stop-color:#dc2743"/>
+                        <stop offset="75%" style="stop-color:#cc2366"/>
+                        <stop offset="100%" style="stop-color:#bc1888"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-2.25a.875.875 0 1 1 0 1.75.875.875 0 0 1 0-1.75z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Also post to Instagram</h4>
+                  <p>Connect an Instagram Business/Creator account to auto-post as a Reel</p>
+                </div>
+              </div>
+              <button class="btn btn-instagram" onclick="connectInstagram()">Connect Instagram</button>
+            </div>
+          </div>
+
+          <!-- Connected state -->
+          <div id="ig-connected" class="hidden">
+            <div class="platform-row">
+              <div class="platform-info">
+                <div class="ig-icon-wrap">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="url(#igGrad2)">
+                    <defs>
+                      <linearGradient id="igGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#f09433"/>
+                        <stop offset="25%" style="stop-color:#e6683c"/>
+                        <stop offset="50%" style="stop-color:#dc2743"/>
+                        <stop offset="75%" style="stop-color:#cc2366"/>
+                        <stop offset="100%" style="stop-color:#bc1888"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-2.25a.875.875 0 1 1 0 1.75.875.875 0 0 1 0-1.75z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Instagram connected</h4>
+                  <p id="ig-username-display" class="ig-username"></p>
+                </div>
+              </div>
+              <div class="ig-connected-right">
+                <span class="connected-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  Connected
+                </span>
+                <button class="btn btn-outline btn-sm" onclick="disconnectInstagram()">Disconnect</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload form -->
+        <div class="card">
+          <h2 id="upload-card-title">Upload Video</h2>
+
+          <!-- Drop zone -->
+          <div id="drop-zone" class="drop-zone" onclick="document.getElementById('video-input').click()">
+            <div id="drop-content">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="#9ca3af"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+              <p class="drop-title">Drop your video here</p>
+              <p class="drop-sub">or click to browse</p>
+              <p class="drop-hint">MP4, MOV, AVI, MKV, WebM up to 10GB</p>
+            </div>
+            <div id="file-selected" class="hidden">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="#10b981"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <p id="file-name" class="file-name"></p>
+              <p id="file-size" class="file-size"></p>
+              <button class="btn btn-outline btn-sm" onclick="clearFile(event)">Change file</button>
+            </div>
+          </div>
+          <input type="file" id="video-input" accept="video/*" style="display:none" onchange="handleFileSelect(this)" />
+
+          <!-- Form fields -->
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="title">Title <span class="required">*</span></label>
+              <input type="text" id="title" placeholder="Enter video title..." maxlength="100" />
+              <span class="char-count" id="title-count">0/100</span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="description">Description</label>
+              <textarea id="description" rows="4" placeholder="Describe your video..." maxlength="5000"></textarea>
+              <span class="char-count" id="desc-count">0/5000</span>
+            </div>
+
+            <div class="form-group">
+              <label for="tags">Tags</label>
+              <input type="text" id="tags" placeholder="tag1, tag2, tag3..." />
+              <span class="hint">Comma-separated</span>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="22">People & Blogs</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="privacy">Privacy</label>
+              <select id="privacy">
+                <option value="public">Public</option>
+                <option value="unlisted">Unlisted</option>
+                <option value="private">Private</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Destination platforms indicator -->
+          <div id="platforms-row" class="platforms-row">
+            <span class="platform-chip yt-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+              YouTube
+            </span>
+            <span id="ig-chip" class="platform-chip ig-chip hidden">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-2.25a.875.875 0 1 1 0 1.75.875.875 0 0 1 0-1.75z"/></svg>
+              Instagram
+            </span>
+          </div>
+
+          <button id="upload-btn" class="btn btn-red btn-lg btn-full" onclick="uploadVideo()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            <span id="upload-btn-label">Post to YouTube</span>
+          </button>
+        </div>
+
+        <!-- Progress -->
+        <div id="progress-card" class="card hidden">
+          <h3 id="progress-title">Uploading...</h3>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="progress-text">Preparing upload...</p>
+        </div>
+
+        <!-- Success -->
+        <div id="success-card" class="card success-card hidden">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="#10b981"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14l-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/></svg>
+          <h3>Video Posted!</h3>
+
+          <!-- YouTube result -->
+          <div class="result-row">
+            <div class="result-platform">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+              <span>YouTube</span>
+            </div>
+            <p id="video-title-result" class="result-title"></p>
+            <a id="video-link" href="#" target="_blank" class="btn btn-red btn-sm">Watch on YouTube</a>
+          </div>
+
+          <!-- Instagram result (shown only when Instagram is connected) -->
+          <div id="ig-result-row" class="result-row hidden">
+            <div class="result-platform">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#igGrad3)">
+                <defs>
+                  <linearGradient id="igGrad3" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#f09433"/>
+                    <stop offset="50%" style="stop-color:#dc2743"/>
+                    <stop offset="100%" style="stop-color:#bc1888"/>
+                  </linearGradient>
+                </defs>
+                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10A5 5 0 0 1 12 7zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-2.25a.875.875 0 1 1 0 1.75.875.875 0 0 1 0-1.75z"/>
+              </svg>
+              <span>Instagram</span>
+            </div>
+            <p id="ig-result-text" class="result-title"></p>
+            <a id="ig-profile-link" href="#" target="_blank" class="btn btn-instagram btn-sm hidden">View on Instagram</a>
+          </div>
+
+          <button class="btn btn-outline" onclick="resetForm()">Post Another Video</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
