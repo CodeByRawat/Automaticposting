@@ -52,7 +52,7 @@ async function postToInstagram(instagram, videoPath, caption) {
   console.log('[instagram] creating container for:', videoUrl);
 
   // Step 1: Create a Reels media container
-  const containerRes = await fetch(`https://graph.facebook.com/v19.0/${userId}/media`, {
+  const containerRes = await fetch(`https://graph.instagram.com/v19.0/${userId}/media`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -76,7 +76,7 @@ async function postToInstagram(instagram, videoPath, caption) {
   while (attempts < 36) { // up to 3 minutes (36 × 5s)
     await new Promise((r) => setTimeout(r, 5000));
     const statusRes = await fetch(
-      `https://graph.facebook.com/v19.0/${containerId}?fields=status_code&access_token=${accessToken}`
+      `https://graph.instagram.com/v19.0/${containerId}?fields=status_code&access_token=${accessToken}`
     );
     const statusData = await statusRes.json();
     console.log('[instagram] container status:', statusData.status_code);
@@ -93,7 +93,7 @@ async function postToInstagram(instagram, videoPath, caption) {
   }
 
   // Step 3: Publish
-  const publishRes = await fetch(`https://graph.facebook.com/v19.0/${userId}/media_publish`, {
+  const publishRes = await fetch(`https://graph.instagram.com/v19.0/${userId}/media_publish`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ creation_id: containerId, access_token: accessToken }),

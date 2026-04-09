@@ -77,7 +77,7 @@ router.get('/callback', async (req, res) => {
   }
 });
 
-// ─── Instagram OAuth ────────────────────────────────────────────────────────
+// ─── Instagram OAuth (Instagram Login flow) ─────────────────────────────────
 
 // Start Instagram OAuth flow (requires YouTube login first)
 router.get('/instagram', (req, res) => {
@@ -95,11 +95,11 @@ router.get('/instagram', (req, res) => {
   const params = new URLSearchParams({
     client_id: appId,
     redirect_uri: redirectUri,
-    scope: 'instagram_basic,instagram_content_publish,pages_show_list,pages_read_engagement,business_management',
+    scope: 'instagram_basic,instagram_content_publish',
     response_type: 'code',
   });
 
-  res.redirect('https://www.facebook.com/v19.0/dialog/oauth?' + params.toString());
+  res.redirect('https://api.instagram.com/oauth/authorize?' + params.toString());
 });
 
 // Instagram OAuth callback
@@ -116,71 +116,34 @@ router.get('/instagram/callback', async (req, res) => {
     const redirectUri = process.env.INSTAGRAM_REDIRECT_URI || 'http://localhost:3000/auth/instagram/callback';
 
     // Exchange code for short-lived token
-    const tokenRes = await fetch(
-      'https://graph.facebook.com/v19.0/oauth/access_token?' +
-        new URLSearchParams({ client_id: appId, client_secret: appSecret, redirect_uri: redirectUri, code })
-    );
+    const tokenRes = await fetch('https://api.instagram.com/oauth/access_token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ client_id: appId, client_secret: appSecret, grant_type: 'authorization_code', redirect_uri: redirectUri, code }),
+    });
     const tokenData = await tokenRes.json();
 
-    if (tokenData.error) {
-      throw new Error(tokenData.error.message);
+    if (tokenData.error_type || tokenData.error) {
+      throw new Error(tokenData.error_message || tokenData.error?.message || 'Token exchange failed');
     }
 
     const shortLivedToken = tokenData.access_token;
+    const userId = String(tokenData.user_id);
 
     // Exchange for long-lived token (60-day expiry)
     const longTokenRes = await fetch(
-      'https://graph.facebook.com/v19.0/oauth/access_token?' +
-        new URLSearchParams({
-          grant_type: 'fb_exchange_token',
-          client_id: appId,
-          client_secret: appSecret,
-          fb_exchange_token: shortLivedToken,
-        })
+      'https://graph.instagram.com/access_token?' +
+        new URLSearchParams({ grant_type: 'ig_exchange_token', client_id: appId, client_secret: appSecret, access_token: shortLivedToken })
     );
     const longTokenData = await longTokenRes.json();
-    const longLivedToken = longTokenData.access_token || shortLivedToken;
+    const accessToken = longTokenData.access_token || shortLivedToken;
 
-    // Get connected Facebook pages
-    const pagesRes = await fetch(
-      `https://graph.facebook.com/v19.0/me/accounts?access_token=${longLivedToken}`
-    );
-    const pagesData = await pagesRes.json();
+    // Get Instagram username
+    const userRes = await fetch(`https://graph.instagram.com/me?fields=id,username&access_token=${accessToken}`);
+    const userData = await userRes.json();
 
-    if (!pagesData.data || pagesData.data.length === 0) {
-      return res.redirect('/?error=no_facebook_pages_found');
-    }
-
-    // Find Instagram Business Account linked to one of the pages
-    let igUserId = null;
-    let igUsername = null;
-    let igAccessToken = null;
-
-    for (const page of pagesData.data) {
-      const igRes = await fetch(
-        `https://graph.facebook.com/v19.0/${page.id}?fields=instagram_business_account&access_token=${page.access_token}`
-      );
-      const igData = await igRes.json();
-
-      if (igData.instagram_business_account) {
-        igUserId = igData.instagram_business_account.id;
-        igAccessToken = page.access_token;
-
-        const userRes = await fetch(
-          `https://graph.facebook.com/v19.0/${igUserId}?fields=id,username&access_token=${igAccessToken}`
-        );
-        const userData = await userRes.json();
-        igUsername = userData.username;
-        break;
-      }
-    }
-
-    if (!igUserId) {
-      return res.redirect('/?error=no_instagram_business_account');
-    }
-
-    req.session.instagram = { userId: igUserId, username: igUsername, accessToken: igAccessToken };
-    console.log('[instagram] connected:', igUsername);
+    req.session.instagram = { userId, username: userData.username, accessToken };
+    console.log('[instagram] connected:', userData.username);
     res.redirect('/');
   } catch (err) {
     console.error('Instagram OAuth error:', err);
